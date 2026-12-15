@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-021755-295F-GreenfieldOddIntegersThirdOrderCombinatorialBertrand",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6e23d4fe00c0ca601ce75e4ea9c4f881cf9a4e21af41a63cf0c45ad3aec33ef2",
+      "source": {
+        "revision": "fe1fa303b6f3a70f6174cbf86258627560ddbcc5",
+        "path": "README.md",
+        "sha256": "ab501b4149f395648543443a027a2202a2955ced0e44679a954538ee564618a3",
+        "authors": [
+          "Lawrence E. Greenfield",
+          "Stephen J. Greenfield"
+        ],
+        "locator": "Conjectures, Conjecture 3 and Definition 3. The eventual quantifier follows Definition 2 in Easy results.",
+        "prior_credit": "Lawrence E. Greenfield and Stephen J. Greenfield posed Conjecture 3 in the 1998 published article and gave a probabilistic motivation for it."
+      },
+      "reading": {
+        "en": {
+          "statement": "There exists a nonnegative integer $K$ such that for every integer $k>K$, the first $3k$ positive odd integers $\\{1,3,\\ldots,6k-1\\}$ can be partitioned into $k$ disjoint triples, each with prime sum.",
+          "title": "Greenfield and Greenfield’s Conjecture 3 on the third-order combinatorial Bertrand property of positive odd integers",
+          "value": "The target fixes the exact partition and threshold conditions for testing a proof or a disproof of the conjecture."
+        },
+        "zh": {
+          "statement": "存在一个非负整数 $K$，使得对每个满足 $k>K$ 的整数 $k$，前 $3k$ 个正奇数 $\\{1,3,\\ldots,6k-1\\}$ 都可以划分成 $k$ 个互不相交的三元组，且每个三元组的元素之和都是素数。",
+          "title": "格林菲尔德与格林菲尔德的猜想三（正奇数的三阶组合伯特兰性质）",
+          "value": "形式化固定了前缀划分和阈值的精确条件，可用于核验该猜想的证明或否证。"
+        }
+      }
+    }
+  }
 }
