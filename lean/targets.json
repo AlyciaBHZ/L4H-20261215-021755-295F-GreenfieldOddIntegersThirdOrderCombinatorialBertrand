@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6e23d4fe00c0ca601ce75e4ea9c4f881cf9a4e21af41a63cf0c45ad3aec33ef2",
-      "source": {
-        "revision": "fe1fa303b6f3a70f6174cbf86258627560ddbcc5",
-        "path": "README.md",
-        "sha256": "ab501b4149f395648543443a027a2202a2955ced0e44679a954538ee564618a3",
-        "authors": [
-          "Lawrence E. Greenfield",
-          "Stephen J. Greenfield"
-        ],
-        "locator": "Conjectures, Conjecture 3 and Definition 3. The eventual quantifier follows Definition 2 in Easy results.",
-        "prior_credit": "Lawrence E. Greenfield and Stephen J. Greenfield posed Conjecture 3 in the 1998 published article and gave a probabilistic motivation for it."
-      },
       "reading": {
         "en": {
           "statement": "There exists a nonnegative integer $K$ such that for every integer $k>K$, the first $3k$ positive odd integers $\\{1,3,\\ldots,6k-1\\}$ can be partitioned into $k$ disjoint triples, each with prime sum.",
@@ -36,7 +23,44 @@
           "title": "格林菲尔德与格林菲尔德的猜想三（正奇数的三阶组合伯特兰性质）",
           "value": "形式化固定了前缀划分和阈值的精确条件，可用于核验该猜想的证明或否证。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "k = K 和 k = 0 都不触发阈值后的要求。第一个受约束的大小是 k = K+1。k = 1 的唯一三元组 {1, 3, 5} 和为 9，因此任何见证 K 都至少为 1。最大前缀项来自下标 3k−1，其值为 6k−1。",
+        "correspondence": {
+          "conclusion": "每个满足阈值的 k 都有一个覆盖整个前 3k 项的划分，含 k 个两两不交的三元组，每组三个不同奇数之和均为素数。",
+          "correspondence": "Target 第 5 行先取一个自然数 K，再全称量化后续的 k。第 6 行的双射逐一分配 k 组各三个位置。第 9 行把每个零基索引 i 映射为 2i+1，对应原序列第 i+1 项。第 7–9 行对每个组求三个位置的自然数和并断言 Nat.Prime。https://github.com/lean4human/L4H-20261215-021755-295F-GreenfieldOddIntegersThirdOrderCombinatorialBertrand/blob/fe1fa303b6f3a70f6174cbf86258627560ddbcc5/lean/targets/proposition/Target.lean#L5-L9",
+          "definitions": "Easy results 的 Definition 2 用一个统一阈值 K 和所有 k > K 定义最终二阶性质。Conjectures 的 Definition 3 对正整数阶数 N 规定把前 Nk 项分为 k 个互不相交的 N 元集合，各集合的元素和为素数。紧接的正文把最终性质推广到任意阶。本件取 N = 3，且正整数下标 n 处的项为 2n−1。固定 source.html 第 134–140、452–465、471–472 行。https://cs.uwaterloo.ca/journals/JIS/green.html",
+          "hypotheses": "固定序列为从 1 起的正奇数。存在一个非负整数 K，随后对每个严格大于 K 的整数 k 检验前缀。满足该范围的 k 自动为正整数。",
+          "reviewer": "site-review-Yxff3_fhvN6LMpSCrqxJRX760U5bx0J6g4nAJMYFdDA",
+          "scope": "本次审查覆盖同文 Conjecture 3 的固定正奇数序列、最终量词、三元划分和素和条件。Conjecture 1 涉及整系数多项式与二元配对，Conjecture 2 涉及二变量多项式取值与二元配对。Conjecture 3 后另问递推序列 2ⁿ−1 的三阶性质。原文归功对应两位 Greenfield 的猜想和概率动机，Lean4Human 实施件给出该猜想的闭合形式化命题。固定 source.html 第 405–409、432–437、471–493 行。https://cs.uwaterloo.ca/journals/JIS/green.html",
+          "source_statement": "Lawrence E. Greenfield 与 Stephen J. Greenfield 在 Journal of Integer Sequences 第 1 卷（1998）、第 98.1.2 号文章的 Conjectures 一节写道 “Conjecture 3. The sequence of odd integers {1, 3, 5, ... } has the third order CB property eventually.” 引文去除 HTML 标签并合并换行。固定 source.html 第 471–472 行。https://cs.uwaterloo.ca/journals/JIS/green.html"
+        },
+        "dependencies": "Target 导入 Mathlib，使用自然数序与算术、有限类型 Fin 的有界索引、Equiv 的双射、Finset.univ.sum 的有限求和和 Nat.Prime。原文对应依赖 Definition 2 的最终量词与 Definition 3 的高阶划分。",
+        "domains": "K 与 k 取自然数。由于 K < k，题域中的 k 至少为 1。组标号属于 Fin k，槽位属于 Fin 3，原前缀的零基下标属于 Fin (3 * k)。正奇数及其和取自然数，素性与正整数中的通常素性一致。",
+        "evidence": {
+          "audit_sha256": "8d2a43908bcc59aeb98f7266f29285e3e36ebe3c6e5cc185471aeae5ce7c2c09",
+          "owner_pull_request": 1,
+          "proposal_sha256": "476c94efef548f9ebb40fd4d88c2c31bd773415bab9893e0ca339e1d35f16305"
+        },
+        "nonvacuity": "每个有限 K 之后有无穷多个 k，最小者为 K+1。有限实例 k = 2 可用 {1, 5, 7} 和 {3, 9, 11} 完整划分，和分别为素数 13 和 23。",
+        "preparer": "site-publication-fe1fa303b6f3a70f6174cbf86258627560ddbcc5",
+        "reviewer": "site-review-Yxff3_fhvN6LMpSCrqxJRX760U5bx0J6g4nAJMYFdDA",
+        "source_sha256": "ab501b4149f395648543443a027a2202a2955ced0e44679a954538ee564618a3",
+        "target_digest": "6e23d4fe00c0ca601ce75e4ea9c4f881cf9a4e21af41a63cf0c45ad3aec33ef2"
+      },
+      "source": {
+        "authors": [
+          "Lawrence E. Greenfield",
+          "Stephen J. Greenfield"
+        ],
+        "locator": "Conjectures, Conjecture 3 and Definition 3. The eventual quantifier follows Definition 2 in Easy results.",
+        "path": "README.md",
+        "prior_credit": "Lawrence E. Greenfield and Stephen J. Greenfield posed Conjecture 3 in the 1998 published article and gave a probabilistic motivation for it.",
+        "revision": "fe1fa303b6f3a70f6174cbf86258627560ddbcc5",
+        "sha256": "ab501b4149f395648543443a027a2202a2955ced0e44679a954538ee564618a3"
+      },
+      "state": "ready",
+      "target_digest": "6e23d4fe00c0ca601ce75e4ea9c4f881cf9a4e21af41a63cf0c45ad3aec33ef2"
     }
   }
 }
