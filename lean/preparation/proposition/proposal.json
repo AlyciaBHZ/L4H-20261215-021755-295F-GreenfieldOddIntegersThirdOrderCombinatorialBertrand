@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "There exists a nonnegative integer $K$",
+      "id": "threshold",
+      "lean_fragment": "∃ K : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $k>K$",
+      "id": "eventual-quantifier",
+      "lean_fragment": "∀ k : ℕ, K < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the first $3k$ positive odd integers $\\{1,3,\\ldots,6k-1\\}$",
+      "id": "odd-prefix",
+      "lean_fragment": "2 * (partition (group, slot)).val + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "can be partitioned into $k$ disjoint triples",
+      "id": "triple-partition",
+      "lean_fragment": "∃ partition : (Fin k × Fin 3) ≃ Fin (3 * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each triple consists of three distinct terms of the prefix, and every term is used exactly once.",
+      "id": "exact-cover",
+      "lean_fragment": "(Fin k × Fin 3) ≃ Fin (3 * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each with prime sum.",
+      "id": "prime-sum",
+      "lean_fragment": "∀ group : Fin k,\n        Nat.Prime (Finset.univ.sum (fun slot : Fin 3 =>\n          2 * (partition (group, slot)).val + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe1fa303b6f3a70f6174cbf86258627560ddbcc5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement makes the threshold and the full partition explicit. For each size above the threshold, a bijection assigns every term of the prefix to exactly one slot in a triple, and the three terms in each triple must sum to a prime.",
+      "credit": "Lawrence E. Greenfield and Stephen J. Greenfield stated Conjecture 3 and proposed its probabilistic motivation in their 1998 Journal of Integer Sequences article.",
+      "motivation": "Greenfield and Greenfield extended the combinatorial Bertrand property from pairs to sets of a fixed size. They used probabilistic reasoning about prime sums to motivate their conjecture for triples of positive odd integers.",
+      "statement": "There exists a nonnegative integer $K$ such that for every integer $k>K$, the first $3k$ positive odd integers $\\{1,3,\\ldots,6k-1\\}$ can be partitioned into $k$ disjoint triples, each with prime sum.",
+      "title": "Greenfield and Greenfield’s Conjecture 3 on the third-order combinatorial Bertrand property of positive odd integers"
+    },
+    "zh": {
+      "contribution": "Lean 陈述明确了阈值和完整划分的要求。对每个超过阈值的大小，双射把前缀每一项恰好分配到一个三元组中的一个位置，并要求每组三项之和都是素数。",
+      "credit": "Lawrence E. Greenfield 与 Stephen J. Greenfield 在一九九八年发表于整数数列杂志的论文中提出猜想三，并给出概率动机。",
+      "motivation": "格林菲尔德与格林菲尔德把组合伯特兰性质从配对推广到固定大小的集合，并用关于素数和的概率推理说明为何猜测正奇数最终可按三元组划分。",
+      "statement": "存在一个非负整数 $K$，使得对每个满足 $k>K$ 的整数 $k$，前 $3k$ 个正奇数 $\\{1,3,\\ldots,6k-1\\}$ 都可以划分成 $k$ 个互不相交的三元组，且每个三元组的元素之和都是素数。",
+      "title": "格林菲尔德与格林菲尔德的猜想三（正奇数的三阶组合伯特兰性质）"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-021755-295F-GreenfieldOddIntegersThirdOrderCombinatorialBertrand",
+  "review_scope": {
+    "boundary_cases": "k = K 和 k = 0 都不触发阈值后的要求。第一个受约束的大小是 k = K+1。k = 1 的唯一三元组 {1, 3, 5} 和为 9，因此任何见证 K 都至少为 1。最大前缀项来自下标 3k−1，其值为 6k−1。",
+    "correspondence": {
+      "conclusion": "每个满足阈值的 k 都有一个覆盖整个前 3k 项的划分，含 k 个两两不交的三元组，每组三个不同奇数之和均为素数。",
+      "correspondence": "Target 第 5 行先取一个自然数 K，再全称量化后续的 k。第 6 行的双射逐一分配 k 组各三个位置。第 9 行把每个零基索引 i 映射为 2i+1，对应原序列第 i+1 项。第 7–9 行对每个组求三个位置的自然数和并断言 Nat.Prime。https://github.com/lean4human/L4H-20261215-021755-295F-GreenfieldOddIntegersThirdOrderCombinatorialBertrand/blob/fe1fa303b6f3a70f6174cbf86258627560ddbcc5/lean/targets/proposition/Target.lean#L5-L9",
+      "definitions": "Easy results 的 Definition 2 用一个统一阈值 K 和所有 k > K 定义最终二阶性质。Conjectures 的 Definition 3 对正整数阶数 N 规定把前 Nk 项分为 k 个互不相交的 N 元集合，各集合的元素和为素数。紧接的正文把最终性质推广到任意阶。本件取 N = 3，且正整数下标 n 处的项为 2n−1。固定 source.html 第 134–140、452–465、471–472 行。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "hypotheses": "固定序列为从 1 起的正奇数。存在一个非负整数 K，随后对每个严格大于 K 的整数 k 检验前缀。满足该范围的 k 自动为正整数。",
+      "reviewer": "site-review-Yxff3_fhvN6LMpSCrqxJRX760U5bx0J6g4nAJMYFdDA",
+      "scope": "本次审查覆盖同文 Conjecture 3 的固定正奇数序列、最终量词、三元划分和素和条件。Conjecture 1 涉及整系数多项式与二元配对，Conjecture 2 涉及二变量多项式取值与二元配对。Conjecture 3 后另问递推序列 2ⁿ−1 的三阶性质。原文归功对应两位 Greenfield 的猜想和概率动机，Lean4Human 实施件给出该猜想的闭合形式化命题。固定 source.html 第 405–409、432–437、471–493 行。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "source_statement": "Lawrence E. Greenfield 与 Stephen J. Greenfield 在 Journal of Integer Sequences 第 1 卷（1998）、第 98.1.2 号文章的 Conjectures 一节写道 “Conjecture 3. The sequence of odd integers {1, 3, 5, ... } has the third order CB property eventually.” 引文去除 HTML 标签并合并换行。固定 source.html 第 471–472 行。https://cs.uwaterloo.ca/journals/JIS/green.html"
+    },
+    "dependencies": "Target 导入 Mathlib，使用自然数序与算术、有限类型 Fin 的有界索引、Equiv 的双射、Finset.univ.sum 的有限求和和 Nat.Prime。原文对应依赖 Definition 2 的最终量词与 Definition 3 的高阶划分。",
+    "domains": "K 与 k 取自然数。由于 K < k，题域中的 k 至少为 1。组标号属于 Fin k，槽位属于 Fin 3，原前缀的零基下标属于 Fin (3 * k)。正奇数及其和取自然数，素性与正整数中的通常素性一致。",
+    "nonvacuity": "每个有限 K 之后有无穷多个 k，最小者为 K+1。有限实例 k = 2 可用 {1, 5, 7} 和 {3, 9, 11} 完整划分，和分别为素数 13 和 23。",
+    "preparer": "site-publication-fe1fa303b6f3a70f6174cbf86258627560ddbcc5",
+    "reviewer": "site-review-Yxff3_fhvN6LMpSCrqxJRX760U5bx0J6g4nAJMYFdDA",
+    "source_sha256": "ab501b4149f395648543443a027a2202a2955ced0e44679a954538ee564618a3",
+    "target_digest": "6e23d4fe00c0ca601ce75e4ea9c4f881cf9a4e21af41a63cf0c45ad3aec33ef2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lawrence E. Greenfield",
+      "Stephen J. Greenfield"
+    ],
+    "locator": "Conjectures, Conjecture 3 and Definition 3. The eventual quantifier follows Definition 2 in Easy results.",
+    "path": "README.md",
+    "prior_credit": "Lawrence E. Greenfield and Stephen J. Greenfield posed Conjecture 3 in the 1998 published article and gave a probabilistic motivation for it.",
+    "revision": "fe1fa303b6f3a70f6174cbf86258627560ddbcc5",
+    "sha256": "ab501b4149f395648543443a027a2202a2955ced0e44679a954538ee564618a3"
+  },
+  "source_digest": "ab501b4149f395648543443a027a2202a2955ced0e44679a954538ee564618a3",
+  "sources": {
+    "README.md": {
+      "sha256": "ab501b4149f395648543443a027a2202a2955ced0e44679a954538ee564618a3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Greenfield and Greenfield, Conjecture 3, with Definitions 2 and 3. -/\ndef wishpool_target_prop : Prop :=\n  ∃ K : ℕ, ∀ k : ℕ, K < k →\n    ∃ partition : (Fin k × Fin 3) ≃ Fin (3 * k),\n      ∀ group : Fin k,\n        Nat.Prime (Finset.univ.sum (fun slot : Fin 3 =>\n          2 * (partition (group, slot)).val + 1))\n",
+    "state": "preparing",
+    "target_digest": "6e23d4fe00c0ca601ce75e4ea9c4f881cf9a4e21af41a63cf0c45ad3aec33ef2"
+  },
+  "target_id": "proposition"
+}

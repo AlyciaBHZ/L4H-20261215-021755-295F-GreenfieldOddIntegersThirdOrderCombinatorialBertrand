@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "K = 0 是类型允许的值，但 k = 1 时 1+3+5 = 9，故它无法见证该猜想。K = 1 的首个受约束大小为 2。",
+      "clause": "threshold",
+      "conclusion": "一个统一的有限阈值见证冻结题面的最终性。自然数阈值与允许任意整数阈值的读法等价，因为任一自然数阈值也可视为整数阈值。",
+      "definitions": "自然数 K 对应非负整数。若从任意整数见证 K₀ 开始，取 K = max(0, K₀) 即可，因为每个 k > K 都满足 k > K₀。",
+      "dependencies": "自然数嵌入整数保序，整数阈值可通过与 0 取最大值抬升为非负整数。",
+      "hypotheses": "Definition 2 第 135–136 行以 there is K so that for all k > K 解释最终性质。第 462–465 行把最终性质推广到第 N 阶，Conjecture 3 取第三阶。",
+      "nonvacuity": "对每个 K，至少有 k = K+1 落在要求范围内，且之后还有任意大的 k。",
+      "quantifiers": "∃ K : ℕ 在全称量词外，一次选定的 K 对后续全部 k 适用。",
+      "scope_and_credit": "逐字锚点在 README 第 5 行和 Target 第 5 行。阈值来自 Greenfield 与 Greenfield 的 Definition 2 与最终高阶推广。固定 source.html 第 134–140、462–472 行。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = K 或 k = 0 时蕴含前提为假。离散次序中 k = K+1 开始受约束。",
+      "clause": "eventual-quantifier",
+      "conclusion": "阈值后的全部前缀大小都必须满足存在划分的结论。固定任意大的下界 L，k = max(K,L)+1 给出一个同时大于 K 和 L 的受约束大小。",
+      "definitions": "K < k 与题面 k>K 同为严格不等式。k 为大于非负 K 的整数时，恰对应一个满足前提的自然数。",
+      "dependencies": "自然数严格次序、后继与整数嵌入保序。",
+      "hypotheses": "原文 Definition 2 明说所有 k > K，随后用 eventually 将该尾部要求带入 Conjecture 3。",
+      "nonvacuity": "例如若候选阈值为 1，则 k = 2 和 k = 3 都落在要求范围内，各有自己大小的前缀。",
+      "quantifiers": "给定同一个 K，Lean 对每个自然数 k 施加蕴含。划分的存在量词位于蕴含后，因此每个合格的 k 可以有自己的划分。",
+      "scope_and_credit": "逐字锚点在 README 第 5 行和 Target 第 5 行。Greenfield 与 Greenfield 在 Definition 2 中给出严格量词，Conjecture 3 明写 eventually。固定 source.html 第 134–140、471–472 行。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i = 0 得首项 1，i = 3k−1 得末项 6k−1。下一正奇数 6k+1 的索引为 3k，超出 Fin 的严格上界。",
+      "clause": "odd-prefix",
+      "conclusion": "i ↦ 2i+1 严格递增，像由从 1 到 6k−1 的每个正奇数构成。逆索引为 (a−1)/2，唯一且落在 0 到 3k−1 之间，因此前缀下标与项值双射。",
+      "definitions": "原文从 a₁ 开始，README 用 aₙ = 2n−1。以 n = i+1 代入得到 2(i+1)−1 = 2i+1，即 Lean 根据索引的 val 所计算的值。",
+      "dependencies": "Fin 的 val 与严格上界、自然数乘加、奇数的唯一表示以及划分双射的满射性。",
+      "hypotheses": "k > K ≥ 0 保证 3k > 0。Fin (3 * k) 的上界正好实现前 3k 项。",
+      "nonvacuity": "k = 2 时索引 0 至 5 依次给出 1、3、5、7、9、11。",
+      "quantifiers": "固定合格的 k，双射的所有像索引 i 恰取 0 ≤ i < 3k。组与槽位共同遍历这些索引。",
+      "scope_and_credit": "逐字锚点在 README 第 5 行和 Target 第 9 行。README 第 13 行给出一基公式，Target 第 6 行给出前缀长度。正奇数序列与 Nk 项前缀分别来自 Greenfield 与 Greenfield 的 Conjecture 3 和 Definition 3。固定 source.html 第 452–458、471–472 行。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 1 时恰有一个组，互不相交条件无需比较异组，仍需该组含三项并覆盖整个前缀。",
+      "clause": "triple-partition",
+      "conclusion": "双射的单射性和奇数索引的单射性同时保证同组内三项不同及异组间互不相交。反向可把任一合法划分的 k 个组按最小项排序，并在每组内按值排序，再把各值送回其唯一前缀下标，从而构造所需的 Equiv。",
+      "definitions": "组 g 的集合是三个槽位 (g,0)、(g,1)、(g,2) 经双射且经奇数索引公式得到的三个值。其组序和槽位序都是编码所选的标号。",
+      "dependencies": "有限乘积类型和 Equiv 的单射性，有限集合可排序，以及值到下标的逆映射。",
+      "hypotheses": "双射作用于所有组槽对，Fin k 给出 k 个组，Fin 3 给出每组恰好三个不同的槽位。",
+      "nonvacuity": "k = 2 时，两组的槽位可依序映到索引 (0,2,3) 和 (1,4,5)，给出两组各三项且组间无交集。",
+      "quantifiers": "每个满足阈值的 k 分别存在一个双射。对给定双射，每个 group ∈ Fin k 对应一个三元组，slot 遍历 Fin 3。",
+      "scope_and_credit": "逐字锚点在 README 第 5 行和 Target 第 6 行。k 个互不相交的三元集合来自两位 Greenfield 的 Definition 3 在 N = 3 的实例。固定 source.html 第 452–458 行。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首项与末项各有唯一原像。即使所有已放入组的和都为素数，遗漏一个前缀项也会违反满射性。",
+      "clause": "exact-cover",
+      "conclusion": "组槽对至前缀值的复合双射恰好实现完全划分。原文的 k 个互不相交的三元集合一共含 3k 个元素，若元素均取自该 3k 项前缀，其并集就是整个前缀。这样得到的划分也足以反向构造双射。",
+      "definitions": "取 a 的唯一零基下标 i = (a−1)/2。用 partition.symm 在 i 处的值取回唯一组槽对。",
+      "dependencies": "Equiv 的左右逆、奇数索引逆映射以及互不相交有限集合的基数相加。",
+      "hypotheses": "前缀的值两两不同。Equiv 的满射性覆盖所有 Fin (3 * k) 下标，且其单射性限定每个下标只能使用一次。",
+      "nonvacuity": "k = 2 时 {1,5,7} ∪ {3,9,11} 恰为前六项，交集为空，因此六个槽位均有互异的合法值。",
+      "quantifiers": "对任意前缀项 a，都恰有一个 (group, slot) 使其对应值为 a。",
+      "scope_and_credit": "逐字锚点在 README 第 13 行和 Target 第 6 行。完整覆盖来自 Definition 3 对整个前 Nk 项的划分要求，由 Lean 实施件用双射表达。固定 source.html 第 455–458 行。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "互异正奇数的最小三项和为 9，且任何三项和都是奇数。k = 1 时这一唯一和为合数 9。",
+      "clause": "prime-sum",
+      "conclusion": "Lean 逐组对完整的三项和应用 Nat.Prime。原文的合法划分转成双射后，各组仅改变枚举次序，因加法交换性素和条件保持。由 Lean 双射取组的集合，仍得到原文要求的素数和。",
+      "definitions": "Finset.univ 在 Fin 3 上恰含 0、1、2。若槽位的前缀索引为 i₀、i₁、i₂，则自然数和为 (2i₀+1)+(2i₁+1)+(2i₂+1) = 2(i₀+i₁+i₂)+3。",
+      "dependencies": "Finset.univ.sum 对 Fin 3 的枚举，自然数加法交换律和 Nat.Prime。",
+      "hypotheses": "三项是双射分配的三个互异正奇数。其和为正自然数，通常整数素性与 Nat.Prime 在这些和上等价。",
+      "nonvacuity": "k = 2 的上述两组分别有和 13 和 23。二者均不被 2 或 3 整除，而其平方根均小于 5，所以二者为素数。",
+      "quantifiers": "存在一个完整划分以后，∀ group : Fin k 对所有组分别验证。每次求和固定组，枚举该组的全部三个槽位。",
+      "scope_and_credit": "逐字锚点在 README 第 5 行和 Target 第 7–9 行。Greenfield 与 Greenfield 在 Definition 3 规定每组的素和，在 Conjecture 3 后以同型三变量线性式给出概率动机。固定 source.html 第 455–458、476–478 行。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "476c94efef548f9ebb40fd4d88c2c31bd773415bab9893e0ca339e1d35f16305",
+  "repository": "lean4human/L4H-20261215-021755-295F-GreenfieldOddIntegersThirdOrderCombinatorialBertrand",
+  "reviewer_operation": "site-review-Yxff3_fhvN6LMpSCrqxJRX760U5bx0J6g4nAJMYFdDA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定审查坐标为永久题号 L4H-20261215-021755-295F-GreenfieldOddIntegersThirdOrderCombinatorialBertrand、修订 1、源提交 fe1fa303b6f3a70f6174cbf86258627560ddbcc5。review-context.json 与 HTTP 200 的 review-envelope.json 正文相等，状态为 awaiting_review。HTTP 200 的 registered-context.json 登记记录给出相同的题号、修订和仓库。README 第 1、5、9、13 行逐字对应登记的标题、题面、来源和假设及其英文译本。登记和实施件 publication.json 的 leanStatement 解码后与两份 Target.lean 均逐字节相等，含末尾换行。重算的 Target SHA-256 为 6e23d4fe00c0ca601ce75e4ea9c4f881cf9a4e21af41a63cf0c45ad3aec33ef2，与冻结坐标一致。\n\n实施目录的 question.json 定位 source.html 第 447–478 行。沿实施 brief.md 所列来源坐标取得固定刊载 HTML。source.html 共 24254 字节，SHA-256 为 bc6f20f6365d9e51642b32e946773056c21232345cb82120695ce6324264ff2d，与 identity.json 一致。source.headers 记录 HTTP 200 和 ETag，其长度部分 5ebe 对应 24254。第 16–39 行载卷号、文章号、题名和作者，第 134–140 行载 Definition 2，第 394 行开启 Conjectures 一节，第 452–465 行载 Definition 3 与最终性质的推广，第 471–472 行是明确编号的猜想，第 476–478 行是关于 2(k+j+i)+3 的概率动机。第 572–600 行从参考书目延续到出版日期与 HTML 的结束标签。刊本记录写于 1991 年 10 月，修订于 1997 年 12 月，发表于 1998 年 1 月 1 日。完整刊载件覆盖本题所需的全部定义、猜想、语境和署名。https://cs.uwaterloo.ca/journals/JIS/green.html\n\n固定刊本的两位作者同时是登记 references[0] 的 conjecture proposers 和 targetRegistration.authors。引用角色为 original-conjecture，登记的 priorCredit 指向他们的猜想和概率动机。来源档案中另有永久题号 L4H-20261211-233112-AF63-GreenfieldEventualCombinatorialBertrandPairing，所登记的 Trureturing 否证对应本文 Conjecture 1 的二元配对等价命题。Conjecture 3 的独立实施件登记为 open-question，提供 Target 声明。对已有解答的核对范围为固定材料，其中本题取得的数学论证是原文划分与 Lean 双射的双向对应，以及有限实例的算术核对。https://cs.uwaterloo.ca/journals/JIS/green.html\n\n实际接受的格式以指定 remark3Item2/remark3Item2 目录的 request.json、response.json、after.json、disclosure.json 核对。响应为 HTTP 200，回读状态为 submitted，披露回执 outcome 为 accepted 且 httpStatus 为 200。对参考请求去除传输层披露字段 agentDisclosure 后，将键排序、紧凑序列化并保留 UTF-8 字符，重算的 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露回执的 requestDigest 相等。本证据采用该摘要对应的五字段请求体，匹配本地 publishing-openapi.json 的 ProblemReviewInput。双语 reading 每种语言仅含三项纯文本，六个逐字证据对各有一条 matches 审计，整体 disposition 为 supported。证据的结论来自固定材料的静态核对。",
+  "source_digest": "ab501b4149f395648543443a027a2202a2955ced0e44679a954538ee564618a3",
+  "target_id": "proposition"
+}
