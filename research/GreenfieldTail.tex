@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\title{Two primes per terminal block in the odd triple problem}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+For every integer $k\ge2$, the first $3k$ positive odd integers admit
+a partition into $k$ triples with prime sums. For $k=1$ the only sum
+is $1+3+5=9$.
+\end{theorem}
+This answers Conjecture 3 of L. E. Greenfield and S. J. Greenfield,
+\emph{Some Problems of Combinatorial Number Theory Related to
+Bertrand's Postulate}, J. Integer Sequences 1 (1998), 98.1.2.
+Their Definitions 2 and 3 require only an eventual result. An earlier
+argument by ElonSG in Lean4Human topic 295F, issue 2, comment
+7722872733, uses almost equal three-prime representations and
+column rotations on odd blocks. The Lean formalization of that
+reduction by auricautolive-cell (comment 7723068327) supplies the
+idea for the sum/product equivalences in our gluing lemma.
+Both comments were checked on 21 December 2026 (Singapore time).
+Here we use even terminal blocks
+and an explicit interval theorem for individual primes.
+
+\section{A terminal block}
+Suppose $p<q$ are odd primes, $d=q-p=2n\le k$, and
+\[
+ p<M=18k-9d<q.
+\]
+Then $p=M-2u-1$ for a unique integer $0\le u<n$. Put
+$A=3(k-2n)$ and $L=3n-2-u$. The last $3d$ odd numbers have
+the form $2(A+j)+1$ for $0\le j<6n$. We construct $2n$ rows
+$(a,b,c)$ in which each column permutes $0,\ldots,2n-1$ and
+$a+b+c$ equals $L$ or $L+n$. Use in each row the three offsets
+$a,2n+b,4n+c$ for $j$. The sums are then
+$6A+12n+3+2L=p$ and $p+2n=q$, respectively.
+
+For $0\le i<n$ use both pairs
+\[
+ (i,i+n),\qquad (i+n,(i+1)\bmod n).
+\]
+Each column is a permutation. Their sums run through $n,\ldots,3n-2$
+once, with an extra occurrence of $2n-1$. Indeed the first family
+gives $n+2i$, and the second gives $n+2i+1$ until the wraparound.
+Pair up sums $s,s+n$ for $n\le s\le2n-2$. Put
+$t=L-s\in[1,2n-2]$ and $v=t\bmod n$. Give the row with sum $s$
+third entry $v+n$ and the row with sum $s+n$ third entry $v$.
+Both completed sums are $s+v+n$, equal to $L+n$ if $t<n$
+and $L$ otherwise. Give the two central rows third entries
+$n-1-u$ and $2n-1-u$. Each residue modulo $n$ is now used with
+both lifts. Indeed $L-s$ for $n\le s\le2n-1$ runs through all
+residues, with the last residue $n-1-u$ used at the center.
+This also handles $n=1$ directly. The construction uses every
+terminal number once, leaving precisely the first $3(k-d)$ numbers.
+
+\section{Selection of the two primes}
+For real $x\ge3280$ there is a prime in $(x,129x/128]$.
+For $x\ge396738$ this follows from P. Dusart, \emph{Estimates
+of Some Functions Over Primes without R.H.}, arXiv:1002.0442v1,
+Proposition 6.8, since $1/(25\log^2 x)<1/128$. For the remaining
+interval, the companion program starts at $x=3280$ and tests
+integers from $\lfloor129x/128\rfloor$ down to $x+1$ for primality
+by trial division through the integer square root. Each prime $p$
+found works for every real input in $[x,p)$, so one restarts at
+$x=p$. The 657 intervals end at 399793.
+
+For $k\ge328$ choose
+\[
+ 10k<p\le129(10k)/128<10.08k,\qquad
+ X=(18k+9p)/10,\qquad X<q\le129X/128.
+\]
+Indeed $X>p$ and $X\le10.872k$, whence
+\[
+ q-X\le X/128<0.088k\le(18k-p)/90.
+\]
+Consequently $(18k+9p)/10<q<(18k+8p)/9$. These inequalities are
+exactly $p<18k-9(q-p)<q$. Also $d=q-p<(18k-p)/9<8k/9$,
+so $2\le k-d<k$. This proves the inductive step.
+
+\section{Small cases and verification}
+Use the empty partition at zero and the following partitions at
+$k=2,3,4$, respectively.
+\[
+\begin{array}{c|llll}
+2&(1,3,9)&(5,7,11)\\
+3&(1,3,7)&(5,9,15)&(11,13,17)\\
+4&(1,3,7)&(5,9,15)&(11,13,19)&(17,21,23)
+\end{array}
+\]
+For $5\le k\le327$ the program searches even $2\le d\le k$ for
+which $k-d$ was already solved, then odd integers
+$18k-10d<p<18k-9d$ with both $p$ and $p+d$ prime.
+It succeeds throughout. In particular $k=6,8$ use $d=k$ with
+prime pairs $(53,59)$ and $(71,79)$. Each resulting list is
+checked for exact coverage, size and primality of every row sum.
+The proof is by strong induction using these finite checks.
+
+Run \texttt{python3 -B GreenfieldTail.py} with assertions enabled.
+It also tests all 5050 pairs $(n,u)$ for $1\le n\le100$ and
+$0\le u<n$. The general block proof above is independent of that
+additional test. This is a computer-assisted mathematical proof.
+
+\section{Scope of the Lean verification}
+The Lean argument uses natural inputs, taking the floor of $X$ in the
+second interval query. An integer $q>\lfloor X\rfloor$ is strictly
+larger than $X$, and the upper bound only improves. The exact
+remaining premise is that for each integer $x\ge396738$ there is a
+prime $p>x$ with $128p\le129x$. Dusart supplies this mathematically.
+Its Lean proof remains open.
+
+The modules check the general permutation, gluing, induction,
+all small partitions and all 657 prime intervals. For the latter,
+each witness is below $634^2$ and coprime to $633!$, ruling out
+every possible divisor from 2 through its square root. The small
+partition checker uses the analogous bound $80^2$ and checks primes
+up to 79 separately. The final theorem specializes the result to
+the frozen proposition with $K=1$.
+
+With Lean 4.35.0 and Mathlib revision
+\texttt{56a005855ea17e0b0958f73ec801ae140b0a1679},
+add the current directory to the dependency search path and run
+\begin{verbatim}
+lean --trust=0 -DwarningAsError=true -o GreenfieldTail.olean GreenfieldTail.lean
+lean --trust=0 -DwarningAsError=true -o GreenfieldSmall.olean GreenfieldSmall.lean
+lean --trust=0 -DwarningAsError=true -o GreenfieldChain.olean GreenfieldChain.lean
+lean --trust=0 -DwarningAsError=true GreenfieldConditional.lean
+\end{verbatim}
+The conditional theorem uses only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+\end{document}
